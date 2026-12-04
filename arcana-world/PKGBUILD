@@ -2,7 +2,7 @@
 
 pkgname=arcana-world-bin
 _pkgname=arcana-world
-pkgver=0.4.6
+pkgver=0.4.7
 pkgrel=2
 arch=('x86_64' 'aarch64')
 url="https://github.com/TarocchiLive/arcana-world"
@@ -17,10 +17,10 @@ optdepends=(
 )
 options=('!debug' '!strip')
 
-source_x86_64=(arcana-world-linux-${pkgver}-${pkgrel}-amd64.tar.xz::"${url}/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-linux-amd64.tar.xz")
-source_aarch64=(arcana-world-linux-${pkgver}-${pkgrel}-aarch64.tar.xz::"${url}/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-linux-arm64.tar.xz")
-sha256sums_x86_64=("b1f326e7d2fe58d65e4f0a6c11b01f325139561f54e758c8f901fe7168297c42")
-sha256sums_aarch64=("df943480b9b15eb7cc5a6a30d7152abb2f5cec2465cb15284b4ed90051c4cf11")
+source_x86_64=(arcana-world-linux-${pkgver}-${pkgrel}-amd64.tar.xz::"${url}/releases/download/v${pkgver}/${_pkgname}-linux-amd64.tar.xz")
+source_aarch64=(arcana-world-linux-${pkgver}-${pkgrel}-aarch64.tar.xz::"${url}/releases/download/v${pkgver}/${_pkgname}-linux-arm64.tar.xz")
+sha256sums_x86_64=("c4f51747e19001134da01a64c03bce84e1f626c35286e9ed5e7cb94cec0cd6bc")
+sha256sums_aarch64=("d3c9ce31bf17566a77d803932f44034bad1109e5da91f06cedc00685b722e962")
 
 package() {
 	# arcana-world now use more GUI related libs and have a new support to GNOME shell that makes package size larger than ever. After The analysis by GLM-5.3 AI, I noticed These libs are hard to trip off or replace with libs provided by pacman official source with all functions runs well.
