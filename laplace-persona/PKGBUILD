@@ -2,7 +2,7 @@
 
 pkgname=laplace-persona
 _pkgname=laplace-persona
-pkgver=0.93.3
+pkgver=0.99.2
 pkgrel=1
 pkgdesc="A cross-platform Exendable Vtuber streaming software"
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=("gtk3" "libnotify" "nss" "libxss" "libxtst" "xdg-utils" "at-spi2-core" 
 
 DLAGENTS=("https::/usr/bin/curl -A 'Mozilla' -fLC - --retry 3 --retry-delay 3 -o %o %u")
 source=("https://downloads.vrp.moe/persona/v${pkgver}/laplace-persona_${pkgver}_amd64.deb")  #source 只能是文件 同级目录可以省略路径 开始后makepkg会将所有的source文件copy到$srcdir/中
-sha256sums=('7f8777f48667a092025dc58aa296eb9ad5da3d74df18f8a6c68b3d9f97ef14e4')
+sha256sums=('0002b0618f37221828a659103d4266318bb5081623e74384026d2baedd6007b8')
 #makedepends=("curl-impersonate") # curl -A 实现过检测
 
 
