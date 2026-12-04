@@ -51,11 +51,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-#脚本路径path
-sys.path.insert(0, ".scripts/version_script")
+# 自定义脚本路径,相对于本文件定位
+sys.path.insert(0, str(Path(__file__).resolve().parent / ".scripts" / "version_script"))
 
-#导入脚本模块
+# 导入脚本模块
 laplace_persona = importlib.import_module("laplace_persona")
+bitcomet = importlib.import_module("bitcomet")
 
 
 # ---------------------------------------------------------------- 常量
@@ -295,6 +296,11 @@ def _http_get_text(url: str, timeout: int = REQUEST_TIMEOUT, headers=None) -> st
 #
 # ═══════════════════════════════════════════════════════════════════════
 
+@version_fetcher("https://www.bitcomet.com/")
+def fetch_bitcomet(url):
+    return bitcomet.check_version_interface()
+
+
 @version_fetcher("https://laplace.live/persona")
 def fetch_laplace_persona(url):
     return laplace_persona.check_version_interface()
@@ -344,7 +350,7 @@ def fetch_latest_release(owner: str, repo: str, token: str) -> dict:
         status2, data2, _ = gh_request(f"/repos/{owner}/{repo}/tags?per_page=1", token)
         if status2 == 200 and data2:
             return {
-                "tag": data2[0].get("name", ""),
+                "tag": data2[0].get("name", ""), # type: ignore
                 "url": f"https://github.com/{owner}/{repo}/tags",
                 "source": "tag",
             }
