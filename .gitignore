@@ -26,7 +26,7 @@
 __pycache__/
 # misc
 *.part
-
+*.kate-swp
 
 # Update check report
 update-report.md
