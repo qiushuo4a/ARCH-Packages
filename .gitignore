@@ -18,12 +18,14 @@
 */pkg/
 */src/
 
-# IDE files
+# IDE&Agent files
 .vscode/
+.box-agent/
 
 # Script Runtime trash
 ./*/__pycache__/
 __pycache__/
+
 # misc
 *.part
 *.kate-swp
