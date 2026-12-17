@@ -57,6 +57,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / ".scripts" / "version_s
 # 导入脚本模块
 laplace_persona = importlib.import_module("laplace_persona")
 bitcomet = importlib.import_module("bitcomet")
+raccoon_work = importlib.import_module("raccoon_work")
 
 
 # ---------------------------------------------------------------- 常量
@@ -304,6 +305,11 @@ def fetch_bitcomet(url):
 @version_fetcher("https://laplace.live/persona")
 def fetch_laplace_persona(url):
     return laplace_persona.check_version_interface()
+
+
+@version_fetcher("https://xiaohuanxiong.com")
+def fetch_raccoon_work(url):
+    return raccoon_work.check_version_interface()
 
 
 
