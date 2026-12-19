@@ -21,6 +21,7 @@
 # IDE&Agent files
 .vscode/
 .box-agent/
+.box-agent-scratch/
 
 # Script Runtime trash
 ./*/__pycache__/

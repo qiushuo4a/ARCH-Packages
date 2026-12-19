@@ -12,4 +12,7 @@ rm -rv ./*/*.part
 #Script Chache 
 rm -rv ./*/__pycache__/
 
+#Agent Cache
+rm -rv ./.box-agent-scratch/
+
 
