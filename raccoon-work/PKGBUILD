@@ -3,7 +3,7 @@
 
 pkgname=raccoon-work
 _pkgname=商汤小浣熊
-pkgver=1.3.4
+pkgver=1.3.6
 pkgrel=1
 pkgdesc="A agent software developed by Sensenova"
 arch=('x86_64')
@@ -15,7 +15,7 @@ depends=('gtk3' 'alsa-lib' 'mesa' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-util
 # DLAGENTS=("https::/usr/bin/curl -A 'Mozilla' -fLC - --retry 3 --retry-delay 3 -o %o %u")
 
 source=(raccon-work-${pkgver}-amd64.deb::"https://sta-volc.xiaohuanxiong.com/office-agent/linux/x64/${_pkgname}-${pkgver}-amd64.deb")  #source 只能是文件 同级目录可以省略路径 开始后makepkg会将所有的source文件copy到$srcdir/中
-sha256sums=('575c68b6bf48d3941eab994064ca4c2a62872290163cd0bac104adac067f53b4')
+sha256sums=('8af78782d4f94eab21aa7394d8f6bb62a417de3dcc8ff8e1bcb092494ab94778')
 
 
 
