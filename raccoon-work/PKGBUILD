@@ -4,20 +4,45 @@
 pkgname=raccoon-work
 _pkgname=商汤小浣熊
 pkgver=1.3.6
-pkgrel=1
+pkgrel=2
 pkgdesc="A agent software developed by Sensenova"
 arch=('x86_64')
 license=('custom')
 url="https://xiaohuanxiong.com"
 options=('!debug' '!strip') #debug->启用debug !strip->禁用调试符号
-depends=('gtk3' 'alsa-lib' 'mesa' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core' 'util-linux-libs' 'libsecret')
 
-# DLAGENTS=("https::/usr/bin/curl -A 'Mozilla' -fLC - --retry 3 --retry-delay 3 -o %o %u")
+# 上游 deb 是 Debian 构建，_internal 里自带一堆旧运行库（如 GLIBCXX_3.4.25 的 libstdc++）。
+# PyInstaller 把 _internal 放到 LD_LIBRARY_PATH 最前，会顶替 Arch 的新库，导致 GLIBCXX_3.4.30 缺失。
+# package() 把 _internal 中能在系统找到同名库的改指 /usr/lib 下的系统库，这里补上对应系统包与字体包。
+depends=('gtk3' 'alsa-lib' 'mesa' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core' 'util-linux-libs' 'libsecret'
+	# 换成系统库的库 -> 提供它们的包
+	'gcc-libs' 'zlib' 'expat' 'sqlite' 'xz' 'bzip2' 'ncurses' 'util-linux' 'libpng' 'freetype2' 'fontconfig' 'libx11' 'libxft' 'libxrender'
+	# 换成系统字体符号链接的字体包（按文件精确匹配，其它字体 pacman 无对应文件故保留自带）
+	 'ttf-jetbrains-mono' 'ttf-crimson-pro') # abort 'ttf-ibm-plex'(too big)
+optdepends=(
+	'ttf-ibm-plex:Optional font'
+)
+
 
 source=(raccon-work-${pkgver}-amd64.deb::"https://sta-volc.xiaohuanxiong.com/office-agent/linux/x64/${_pkgname}-${pkgver}-amd64.deb")  #source 只能是文件 同级目录可以省略路径 开始后makepkg会将所有的source文件copy到$srcdir/中
 sha256sums=('8af78782d4f94eab21aa7394d8f6bb62a417de3dcc8ff8e1bcb092494ab94778')
 
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' 
 
+# 指向 /usr/lib 的库（Arch 上 soname 相同、版本更新）
+_rel_libs=(
+	libstdc++.so.6 libgcc_s.so.1
+	libz.so.1 libexpat.so.1 libsqlite3.so.0 liblzma.so.5 libbz2.so.1
+	libncursesw.so.6 libtinfo.so.6 libuuid.so.1
+	libpng16.so.16 libfreetype.so.6 libfontconfig.so.1
+	libX11.so.6 libXft.so.2 libXrender.so.1 libtcl8.6.so libtk8.6.so
+)
+# 无人 NEEDED 且 soname 不符的冗余库，直接删；系统没有同名 soname 的旧库（libssl/libcrypto 1.1、libreadline.so.7、
+# libffi.so.6、libmpdec.so.3、libpython3.12 等）保留自带
 
 package() {
 	cd "$srcdir"
@@ -27,8 +52,37 @@ package() {
 	bsdtar -xf "$srcdir/data.tar.xz" -C "$pkgdir" --no-same-owner
 	mv "$pkgdir/opt/商汤小浣熊" "$pkgdir/opt/raccoon-work" #避免最后生成包时bsdtar字符集警报
 	sed -i '/^Exec=/ s|/opt/商汤小浣熊/|/opt/raccoon-work/|' "$pkgdir/usr/share/applications/raccoon-ai.desktop" #更新快捷方式指向的可执行文件
-
-
-
 	##---- END 1
+
+	##---- BEGIN 2.内置运行库改链系统库、删冗余
+	local _internal="$pkgdir/opt/raccoon-work/resources/box-agent-runtime/bin/_internal"
+	local lib
+	for lib in "${_rel_libs[@]}"; do
+		if [ ! -e "$_internal/$lib" ]; then
+			echo "${YELLOW}Warning${NC}: _rel_libs 中的 ${lib} 在包内置 _internal 中不存在, 已跳过改链"
+			continue
+		fi
+		if [ ! -e "/usr/lib/$lib" ]; then
+			echo "${YELLOW}Warning${NC}: _rel_libs 中的 ${lib} 在系统 /usr/lib 中没有对应库"
+			continue
+		fi
+		rm -f "$_internal/$lib"
+		ln -s "/usr/lib/$lib" "$_internal/$lib"
+	done
+	rm -f "$_internal/libXau.so.6" "$_internal/libXau-154567c4.so.6.0.0" # Unused LIB
+	##---- END 2
+
+	##---- BEGIN 3.内置字体改链系统字体（依赖已写入 depends, 假定系统已有同名文件）
+	local _fonts="$pkgdir/opt/raccoon-work/resources/box-agent-runtime/assets/fonts"
+	local font name
+	for font in "$_fonts"/*.ttf "$_fonts"/*.otf; do
+		[ -f "$font" ] || continue
+		name=$(basename "$font")
+		# 字体包已写入 depends, 构建机假定已装好, 不再查 pacman -F;
+		# 仍按文件名精确匹配, 系统没有同名文件的字体保留自带
+		[ -f "/usr/share/fonts/TTF/$name" ] || continue
+		rm -f "$font"
+		ln -s "/usr/share/fonts/TTF/$name" "$font"
+	done
+	##---- END 3
 }
