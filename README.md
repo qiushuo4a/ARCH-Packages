@@ -27,9 +27,9 @@ package(){ #打包函数 按需修改
 
 3 构建软件包
 ```bash 
-makepkg -Sicf #干净的完成打包并安装
+makepkg -sicf #干净的完成打包并安装
 # 或者
-makepkg -f # 构建并覆盖上次的构建
+makepkg -sf # 同步依赖后覆盖式构建软件
 pacman -U <生成的软件包文件>
 ```
 
