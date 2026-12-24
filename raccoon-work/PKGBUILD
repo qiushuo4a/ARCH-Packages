@@ -3,8 +3,8 @@
 
 pkgname=raccoon-work
 _pkgname=商汤小浣熊
-pkgver=1.3.6
-pkgrel=2
+pkgver=1.3.7
+pkgrel=1
 pkgdesc="A agent software developed by Sensenova"
 arch=('x86_64')
 license=('custom')
@@ -25,6 +25,7 @@ optdepends=(
 
 
 source=(raccon-work-${pkgver}-amd64.deb::"https://sta-volc.xiaohuanxiong.com/office-agent/linux/x64/${_pkgname}-${pkgver}-amd64.deb")  #source 只能是文件 同级目录可以省略路径 开始后makepkg会将所有的source文件copy到$srcdir/中
+sha256sums=('c2b094e16541223c11ba86f2131bd6998268ac5bd20b593e755c66ab6bdd7a74')
 
 _RED='\033[0;31m'
 _GREEN='\033[0;32m'
