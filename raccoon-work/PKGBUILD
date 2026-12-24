@@ -20,18 +20,18 @@ depends=('gtk3' 'alsa-lib' 'mesa' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-util
 	# 换成系统字体符号链接的字体包（按文件精确匹配，其它字体 pacman 无对应文件故保留自带）
 	 'ttf-jetbrains-mono' 'ttf-crimson-pro') # abort 'ttf-ibm-plex'(too big)
 optdepends=(
-	'ttf-ibm-plex:Optional font'
+	"ttf-ibm-plex: Optional font"
 )
 
 
 source=(raccon-work-${pkgver}-amd64.deb::"https://sta-volc.xiaohuanxiong.com/office-agent/linux/x64/${_pkgname}-${pkgver}-amd64.deb")  #source 只能是文件 同级目录可以省略路径 开始后makepkg会将所有的source文件copy到$srcdir/中
-sha256sums=('8af78782d4f94eab21aa7394d8f6bb62a417de3dcc8ff8e1bcb092494ab94778')
 
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m' 
+_RED='\033[0;31m'
+_GREEN='\033[0;32m'
+_YELLOW='\033[1;33m'
+_BLUE='\033[0;34m'
+_NC='\033[0m'
+
 
 # 指向 /usr/lib 的库（Arch 上 soname 相同、版本更新）
 _rel_libs=(
@@ -59,11 +59,11 @@ package() {
 	local lib
 	for lib in "${_rel_libs[@]}"; do
 		if [ ! -e "$_internal/$lib" ]; then
-			echo "${YELLOW}Warning${NC}: _rel_libs 中的 ${lib} 在包内置 _internal 中不存在, 已跳过改链"
+			echo "${_YELLOW}Warning${_NC}: _rel_libs 中的 ${lib} 在包内置 _internal 中不存在, 已跳过改链"
 			continue
 		fi
 		if [ ! -e "/usr/lib/$lib" ]; then
-			echo "${YELLOW}Warning${NC}: _rel_libs 中的 ${lib} 在系统 /usr/lib 中没有对应库"
+			echo "${_YELLOW}Warning${_NC}: _rel_libs 中的 ${lib} 在系统 /usr/lib 中没有对应库"
 			continue
 		fi
 		rm -f "$_internal/$lib"
